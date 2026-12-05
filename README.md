@@ -1,5 +1,13 @@
 # Spring Framework 6: Beginner to Guru
 
+[![Maven Build](https://github.com/dboeckli/spring-6-rest-mvc-api/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/spring-6-rest-mvc-api/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-rest-mvc-api&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-rest-mvc-api)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-rest-mvc-api&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-rest-mvc-api)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-rest-mvc-api&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-rest-mvc-api)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-rest-mvc-api&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-rest-mvc-api)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-rest-mvc-api&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-rest-mvc-api)
+
 This is the shared library module for the Spring Framework 6 - Beginner to Guru course. It provides
 the DTOs (`BeerDTO`, `CustomerDTO`, `BeerOrderDTO`, `BeerOrderLineDTO`, ...) and events
 (`OrderPlacedEvent`, `DrinkRequestEvent`, `DrinkPreparedEvent`) in the package
@@ -19,7 +27,7 @@ repo, starts the agent, and connects the IntelliJ MCP server.
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox (includes the IntelliJ, Kubernetes and Docker MCP servers):
@@ -32,3 +40,7 @@ sbx run docker.io/domboeckli/sbx-opencode:latest `
     "C:\development\maven-repo:ro"
 ```
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
