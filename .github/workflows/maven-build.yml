@@ -40,16 +40,6 @@ jobs:
         with:
           shfmt-version: 3.15.0
 
-      - name: Set up java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-          distribution: 'liberica'
-          cache: 'maven'
-          cache-read-only: true
-          server-id: github # Value of the distributionManagement/repository/id field of the pom.xml.
-          settings-path: ${{ github.workspace }} # location for the settings.xml file
-
       - name: Set Maven Versions
         id: set_version
         env:
@@ -92,6 +82,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - uses: mfinelli/setup-shfmt@a25fda4c1fe115aec0f85e04126610841bc3141d # v4.0.1
         with:
@@ -110,6 +102,7 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
           BRANCH_MVN_VERSION: ${{needs.setup.outputs.BRANCH_MVN_VERSION}}
           BRANCH_NAME: ${{needs.setup.outputs.BRANCH_NAME}}
           DOCKER_USER: ${{ vars.DOCKER_USER }}
@@ -134,67 +127,12 @@ jobs:
             echo "::notice:: ### Build of Feature Branch ${BRANCH_NAME}. Version: $BRANCH_MVN_VERSION"
             mvn -B versions:set -e -DnewVersion="$BRANCH_MVN_VERSION"
           fi
-          mvn -B -e deploy
-  
-  analyze:
-    runs-on: ubuntu-latest
-    needs: [ setup ]
-    
-    permissions:
-      contents: read
-      packages: write
-      id-token: write
-      checks: write
-      pull-requests: write
-      actions: read
-
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-
-      - uses: mfinelli/setup-shfmt@a25fda4c1fe115aec0f85e04126610841bc3141d # v4.0.1
-        with:
-          shfmt-version: 3.15.0
-
-      - name: Set up java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-          distribution: 'liberica'
-          cache: 'maven'
-          server-id: github # Value of the distributionManagement/repository/id field of the pom.xml.
-          settings-path: ${{ github.workspace }} # location for the settings.xml file       
-
-      - name: Run Maven Build
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ github.token }}
-          BRANCH_MVN_VERSION: ${{needs.setup.outputs.BRANCH_MVN_VERSION}}
-          BRANCH_NAME: ${{needs.setup.outputs.BRANCH_NAME}}
-          DOCKER_USER: ${{ vars.DOCKER_USER }}
-          DOCKER_TOKEN: ${{ secrets.DOCKER_ACCESS_TOKEN }}
-        run: |
-          set -o pipefail    # don't hide errors within pipes
-          set -o nounset     # abort on unbound variable
-          set -o errexit     # abort on nonzero exit status
-
-          # Check if required parameters are set
-          required_params=("GITHUB_ACTOR" "GITHUB_TOKEN" "BRANCH_MVN_VERSION" "BRANCH_NAME" "DOCKER_USER" "DOCKER_TOKEN")
-          for param in "${required_params[@]}"; do
-            if [ -z "${!param}" ]; then
-              echo "::error::Required parameter $param is not set"
-              exit 1
-            fi
-          done
-
-          if [[ "${BRANCH_NAME}" == "master" ||  "${BRANCH_NAME}" == "main" ]]; then
-            echo "::notice:: ### Build of Master. Version: $BRANCH_MVN_VERSION"
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            echo "::notice:: ### Pull Request: running mvn verify (no deploy/publish)"
+            mvn -B -e verify
           else
-            echo "::notice:: ### Build of Feature Branch ${BRANCH_NAME}. Version: $BRANCH_MVN_VERSION"
-            mvn -B versions:set -e -DnewVersion="$BRANCH_MVN_VERSION"
+            mvn -B -e deploy
           fi
-          mvn -B -e install -Dskip.start.stop.springboot=true
 
       - name: Publish Test Results
         uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
@@ -205,6 +143,7 @@ jobs:
             ./target/failsafe-reports/TEST-*.xml
 
       - name: analyze
+        if: github.event_name != 'pull_request'
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -250,3 +189,4 @@ jobs:
                   -Dsonar.branch.target=master
           fi 
         
+  
