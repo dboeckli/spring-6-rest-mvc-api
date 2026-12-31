@@ -15,15 +15,15 @@ import java.util.UUID;
 @NoArgsConstructor
 public class BeerOrderShipmentDTO {
 
-	private UUID id;
+    private UUID id;
 
-	private Long version;
+    private Long version;
 
-	@NotBlank
-	private String trackingNumber;
+    @NotBlank
+    private String trackingNumber;
 
-	private Timestamp createdDate;
+    private Timestamp createdDate;
 
-	private Timestamp lastModifiedDate;
+    private Timestamp lastModifiedDate;
 
 }

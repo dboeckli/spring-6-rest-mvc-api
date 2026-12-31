@@ -15,21 +15,21 @@ import java.util.UUID;
 @NoArgsConstructor
 public class BeerOrderLineDTO {
 
-	private UUID id;
+    private UUID id;
 
-	private Long version;
+    private Long version;
 
-	@Min(value = 1, message = "Quantity On Hand must be greater than 0")
-	private Integer orderQuantity;
+    @Min(value = 1, message = "Quantity On Hand must be greater than 0")
+    private Integer orderQuantity;
 
-	private Integer quantityAllocated;
+    private Integer quantityAllocated;
 
-	private BeerOrderLineStatus orderLineStatus;
+    private BeerOrderLineStatus orderLineStatus;
 
-	private BeerDTO beer;
+    private BeerDTO beer;
 
-	private Timestamp createdDate;
+    private Timestamp createdDate;
 
-	private Timestamp updateDate;
+    private Timestamp updateDate;
 
 }
