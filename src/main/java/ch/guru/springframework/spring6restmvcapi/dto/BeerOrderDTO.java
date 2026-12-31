@@ -18,23 +18,23 @@ import java.util.UUID;
 @NoArgsConstructor
 public class BeerOrderDTO {
 
-	private UUID id;
+    private UUID id;
 
-	private Long version;
+    private Long version;
 
-	private BigDecimal paymentAmount;
+    private BigDecimal paymentAmount;
 
-	private String customerRef;
+    private String customerRef;
 
-	private CustomerDTO customer;
+    private CustomerDTO customer;
 
-	@Builder.Default
-	private Set<BeerOrderLineDTO> beerOrderLines = new HashSet<>();
+    @Builder.Default
+    private Set<BeerOrderLineDTO> beerOrderLines = new HashSet<>();
 
-	private BeerOrderShipmentDTO beerOrderShipment;
+    private BeerOrderShipmentDTO beerOrderShipment;
 
-	private Timestamp createdDate;
+    private Timestamp createdDate;
 
-	private Timestamp updateDate;
+    private Timestamp updateDate;
 
 }
