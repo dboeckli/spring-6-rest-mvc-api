@@ -17,22 +17,22 @@ import java.time.OffsetDateTime;
  */
 public final class OrderPlacedCloudEvent {
 
-	public static final String TYPE = "ch.guru.springmvc.order.placed";
+    public static final String TYPE = "ch.guru.springmvc.order.placed";
 
-	private OrderPlacedCloudEvent() {
-	}
+    private OrderPlacedCloudEvent() {
+    }
 
-	public static CloudEvent create(BeerOrderDTO data, URI source) {
-		return create(data, source, null, null);
-	}
+    public static CloudEvent create(BeerOrderDTO data, URI source) {
+        return create(data, source, null, null);
+    }
 
-	public static CloudEvent create(BeerOrderDTO data, URI source, String id, OffsetDateTime time) {
-		String subject = data != null && data.getId() != null ? data.getId().toString() : null;
-		return CloudEventSupport.create(TYPE, data, source, subject, id, time);
-	}
+    public static CloudEvent create(BeerOrderDTO data, URI source, String id, OffsetDateTime time) {
+        String subject = data != null && data.getId() != null ? data.getId().toString() : null;
+        return CloudEventSupport.create(TYPE, data, source, subject, id, time);
+    }
 
-	public static BeerOrderDTO data(CloudEvent event) {
-		return CloudEventSupport.data(event, TYPE, BeerOrderDTO.class);
-	}
+    public static BeerOrderDTO data(CloudEvent event) {
+        return CloudEventSupport.data(event, TYPE, BeerOrderDTO.class);
+    }
 
 }
